@@ -1,0 +1,43 @@
+name: Bug report
+description: Report a problem with AD LDAP Event Analyzer
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to file a bug. **Do not paste real IP addresses, host names, account names or domain names from a production environment** - replace them first.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: About tab, or the first line of the run log.
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Windows version of the machine running the tool, .NET Framework version, and the DC operating systems.
+      placeholder: "Windows 11 23H2, .NET Framework 4.8.1, DCs on Windows Server 2022"
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: GUI settings or command-line switches (replace real names).
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Run log (Debug level, redacted)
+      render: text

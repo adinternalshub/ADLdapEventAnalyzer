@@ -1,0 +1,24 @@
+# ===== Build output =====
+[Bb]in/
+[Oo]bj/
+*.exe
+*.pdb
+
+# ===== Editors =====
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# ===== Tool output - never commit scan results =====
+ADLdapEventAnalyzer_*.csv
+ADLdapEventAnalyzer_*.xlsx
+ADLdapEventAnalyzer_*.xml
+ADLdapEventAnalyzer_*.log
+/snap/
+
+# ===== OS =====
+Thumbs.db
+Desktop.ini
+.DS_Store
