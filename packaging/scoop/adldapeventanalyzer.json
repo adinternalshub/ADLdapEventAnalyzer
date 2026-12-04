@@ -1,0 +1,28 @@
+{
+    "version": "1.0.0",
+    "description": "Finds every client that still binds to your domain controllers without LDAP signing, sealing or TLS (event 2889).",
+    "homepage": "https://github.com/adinternalshub/ADLdapEventAnalyzer",
+    "license": "MIT",
+    "url": [
+        "https://github.com/adinternalshub/ADLdapEventAnalyzer/releases/download/v1.0.0/ADLdapEventAnalyzer.exe",
+        "https://github.com/adinternalshub/ADLdapEventAnalyzer/releases/download/v1.0.0/ADLdapEventAnalyzer.exe.config"
+    ],
+    "hash": [
+        "e4967456d386cc47cb99408a11facbadeb802ca4414bc3b24a683e385d328525",
+        "4d82a81c87d137aef308d686acd454d5aa1ddf0115132365a8bce6884b437e26"
+    ],
+    "bin": "ADLdapEventAnalyzer.exe",
+    "shortcuts": [
+        [
+            "ADLdapEventAnalyzer.exe",
+            "AD LDAP Event Analyzer"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "url": [
+            "https://github.com/adinternalshub/ADLdapEventAnalyzer/releases/download/v$version/ADLdapEventAnalyzer.exe",
+            "https://github.com/adinternalshub/ADLdapEventAnalyzer/releases/download/v$version/ADLdapEventAnalyzer.exe.config"
+        ]
+    }
+}

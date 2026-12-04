@@ -18,18 +18,63 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/dashboard.png" alt="Dashboard" width="900">
+  <img src="docs/images/tour.gif" alt="A tour of AD LDAP Event Analyzer: dashboard, scan setup, clients, events, domain controllers and log" width="900">
 </p>
 
 ---
 
 ## Download
 
-Get `ADLdapEventAnalyzer.exe` and `ADLdapEventAnalyzer.exe.config` from the
-[**Releases**](https://github.com/adinternalshub/ADLdapEventAnalyzer/releases/latest) page. Keep the two files in
-the same folder and double-click the exe. There is nothing to install.
+**PowerShell, one line, no installer** (downloads the latest release into the current folder):
 
-Want to build it yourself? See [Build](#build). It needs no Visual Studio and no extra tools.
+```powershell
+iwr https://github.com/adinternalshub/ADLdapEventAnalyzer/releases/latest/download/ADLdapEventAnalyzer.exe -OutFile ADLdapEventAnalyzer.exe; .\ADLdapEventAnalyzer.exe
+```
+
+**winget** (once Microsoft has reviewed the package):
+
+```powershell
+winget install ADInternalsHub.ADLdapEventAnalyzer
+```
+
+**Scoop:**
+
+```powershell
+scoop install https://raw.githubusercontent.com/adinternalshub/ADLdapEventAnalyzer/main/packaging/scoop/adldapeventanalyzer.json
+```
+
+Or download `ADLdapEventAnalyzer.exe` (and the optional `ADLdapEventAnalyzer.exe.config`) from the
+[**Releases**](https://github.com/adinternalshub/ADLdapEventAnalyzer/releases/latest) page. There is nothing to install.
+
+**Check what you downloaded.** Every release lists the SHA-256 hash of each file. Compare it before you run the exe on a
+server:
+
+```powershell
+Get-FileHash .\ADLdapEventAnalyzer.exe -Algorithm SHA256
+```
+
+Code signing: this tool is applying for free code signing from the [SignPath Foundation](https://signpath.org/) (see the
+[code signing policy](CODE_SIGNING_POLICY.md)). Until that is approved, the exe is not signed, so Windows SmartScreen may
+warn on first start. The hashes and the open build log on GitHub Actions show that the file is exactly what the public
+source produced.
+
+Want to build it yourself? See [Build](#build).
+
+## How it compares
+
+You can find these clients without this tool. Here is what each way costs you:
+
+| | **AD LDAP Event Analyzer** | Event Viewer (filter on 2889) | Your own PowerShell script (`Get-WinEvent`) |
+|---|---|---|---|
+| Many DCs at once | **Yes**, in parallel, with a timeout per DC | One DC at a time | Yes, if you write the loop and the error handling |
+| One row per client, with host name and accounts | **Yes** (reverse DNS with a forward check) | No, one line per bind | Only if you write the parsing and grouping |
+| Source ports and bind type split out | **Yes** | Hidden in the event text | If you parse the XML |
+| Channel binding events (3039-3041, 3074, 3075) and DC enforcement status | **Yes** | You read them yourself | If you add them |
+| CSV and Excel export, scheduled `/scan` mode | **Yes** | Manual export per DC | If you build it |
+| Install | One exe of about 190 KB | Built in | Built in |
+
+Event Viewer is fine for a quick look at one DC. A script is fine if you enjoy maintaining it. This tool is for the week
+before enforcement, when you need the full list from every DC and a clear owner for each client.
 
 ## Why this tool exists
 
