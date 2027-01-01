@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+type: software
+title: "AD LDAP Event Analyzer"
+abstract: "Finds every client that binds to Active Directory domain controllers without LDAP signing, sealing or TLS, from the Directory Service events 2886-2889 and the channel binding events 3039-3041, 3074 and 3075, collected from many domain controllers in parallel. Read-only."
+authors:
+  - family-names: Kunjilikkattil
+    given-names: Jinish
+    orcid: "https://orcid.org/0009-0006-7945-7485"
+    affiliation: ADInternals Hub
+    website: "https://adinternalshub.com/"
+repository-code: "https://github.com/adinternalshub/ADLdapEventAnalyzer"
+url: "https://github.com/adinternalshub/ADLdapEventAnalyzer"
+license: MIT
+version: "1.0.1"
+date-released: "2027-01-01"
+keywords:
+  - active-directory
+  - ldap
+  - ldap-signing
+  - channel-binding
+  - security
+  - windows-server

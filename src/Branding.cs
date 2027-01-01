@@ -8,7 +8,7 @@ namespace ADLdapEventAnalyzer
         public const string Name = "ADLdapEventAnalyzer";
         public const string Binary = "ADLdapEventAnalyzer.exe";
         public const string Title = "AD LDAP Event Analyzer";
-        public const string Version = "1.0.0";
+        public const string Version = "1.0.1";
         public const string BuildDate = "2026-11-26";
         public const string Classification = "Open source (MIT License)";
         public const string Author = "Jinish Kunjilikkattil";
@@ -44,6 +44,7 @@ namespace ADLdapEventAnalyzer
 
         public static readonly string[][] ReleaseNotes = new string[][]
         {
+            new string[] { "1.0.1", "2027-01-01", "Packaging and citation release. No change to what the tool does. Added a privacy policy (PRIVACY.md), CITATION.cff with the author ORCID iD, a code signing policy, winget and Scoop manifests, one-line install instructions, and SHA-256 hashes in every release. Each release is now archived on Zenodo with a DOI." },
             new string[] { "1.0.0", "2026-11-26", "First release: discovery of forest domains and domain controllers with per-DC selection, parallel event collection with throttling and timeouts, client grouping, host name resolution with separate IP, host name and port columns, dashboard, CSV and Excel export, debug log and headless command-line mode." }
         };
     }

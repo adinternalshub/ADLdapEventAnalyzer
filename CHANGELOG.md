@@ -3,6 +3,15 @@
 All notable changes to this project are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2027-01-01
+### Added
+- `PRIVACY.md`: what the tool reads and stores, where, retention and deletion, and your controls.
+- `CITATION.cff` with the author's ORCID iD, so GitHub shows **Cite this repository**. Releases are archived on Zenodo with a DOI.
+- `CODE_SIGNING_POLICY.md`, winget and Scoop manifests, and one-line install instructions in the README.
+- Every release lists the SHA-256 hash of each file.
+
+No change to what the tool does.
+
 ## [1.0.0] - 2026-11-26
 ### Added
 - First public release under the MIT License.
